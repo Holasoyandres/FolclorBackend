@@ -1,0 +1,22 @@
+package main;
+
+import dao.ProductoDAO;
+import model.Producto;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        ProductoDAO dao = new ProductoDAO();
+
+        
+        Producto p1 = new Producto(0, "Arpa Llanera", 1500000, 5);
+        dao.insertar(p1);
+        System.out.println("Producto insertado.");
+
+        
+        List<Producto> lista = dao.listar();
+        for (Producto prod : lista) {
+            System.out.println(prod);
+        }
+    }
+}
